@@ -1,0 +1,7 @@
+{
+  "name": "desafio-todo",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

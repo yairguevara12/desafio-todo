@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Desafio Todo</string>
+    <string name="title_activity_main">Desafio Todo</string>
+    <string name="package_name">com.yairguevara.desafiotodo</string>
+    <string name="custom_url_scheme">com.yairguevara.desafiotodo</string>
+</resources>

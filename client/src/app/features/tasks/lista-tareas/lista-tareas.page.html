@@ -1,0 +1,131 @@
+<ion-header class="ion-no-border">
+  <!-- Banner Sin conexion -->
+  <div *ngIf="!infoSync.conectado" class="banner-sin-conexion">
+    <ion-icon name="cloud-offline-outline" class="ion-margin-end"></ion-icon>
+    <span>Modo sin conexión activo. Los cambios se guardarán localmente.</span>
+  </div>
+
+  <div class="contenedor-principal header-container">
+    <div class="encabezado-contenido">
+      <h1 class="titulo-pagina">Mis tareas</h1>
+      <ion-button fill="clear" color="danger" (click)="cerrarSesion()" class="boton-cerrar-sesion">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        Cerrar sesión
+      </ion-button>
+    </div>
+
+    <!-- Indicadores de estado de sincronización -->
+    <div class="insignia-estado ion-margin-top">
+      <span [class.punto-online]="infoSync.conectado" [class.punto-offline]="!infoSync.conectado"></span>
+      <span class="texto-estado">{{ infoSync.conectado ? 'En línea' : 'Sin conexión' }}</span>
+
+      <span *ngIf="infoSync.estado === 'SINCRONIZANDO'" class="subtexto-estado">
+        <ion-icon name="sync-outline" class="icono-giratorio"></ion-icon> Sincronizando...
+      </span>
+      <span *ngIf="infoSync.estado === 'TODO_SINCRONIZADO' && infoSync.conectado" class="subtexto-estado">
+        <ion-icon name="checkmark-circle-outline"></ion-icon> Todo sincronizado
+      </span>
+      <span *ngIf="infoSync.estado === 'REAUTENTICACION_REQUERIDA'" class="subtexto-estado texto-alerta">
+        <ion-icon name="alert-circle-outline"></ion-icon> Se requiere iniciar sesión para sincronizar
+      </span>
+      <span *ngIf="infoSync.estado === 'ERROR'" class="subtexto-estado texto-error">
+        <ion-icon name="alert-circle-outline"></ion-icon> {{ infoSync.mensajeError || 'Error de sincronización' }}
+      </span>
+      <span *ngIf="infoSync.cambiosPendientes > 0" class="subtexto-estado texto-pendiente">
+        <ion-icon name="time-outline"></ion-icon> {{ infoSync.cambiosPendientes }} cambios pendientes
+      </span>
+
+      <ion-button
+        *ngIf="!infoSync.conectado || infoSync.estado === 'ERROR' || infoSync.cambiosPendientes > 0"
+        fill="clear"
+        size="small"
+        color="primary"
+        (click)="reintentarSincronizacion()"
+        class="boton-reintentar-header"
+      >
+        <ion-icon name="refresh-outline" slot="start"></ion-icon>
+        Reintentar
+      </ion-button>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-principal">
+    <!-- Estado de carga -->
+    <div *ngIf="cargando" class="ion-text-center ion-padding estado-contenedor">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p class="texto-secundario">Cargando tareas...</p>
+    </div>
+
+    <!-- Estado de error -->
+    <div *ngIf="!cargando && mensajeError" class="alerta-error ion-text-center">
+      <p>{{ mensajeError }}</p>
+      <ion-button fill="outline" color="danger" size="small" (click)="cargarTareas()" class="ion-margin-top">
+        <ion-icon name="refresh-outline" slot="start"></ion-icon>
+        Reintentar
+      </ion-button>
+    </div>
+
+    <!-- Estado vacio -->
+    <div *ngIf="!cargando && !mensajeError && tareas.length === 0" class="ion-text-center estado-vacio">
+      <div class="icono-vacio">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+      </div>
+      <h3>Aún no tienes tareas</h3>
+      <p class="texto-secundario">Comienza creando tu primera tarea para organizar tu día.</p>
+      <ion-button routerLink="/tareas/nueva" color="primary" class="ion-margin-top">
+        <ion-icon name="add" slot="start"></ion-icon>
+        Crear mi primera tarea
+      </ion-button>
+    </div>
+
+    <!-- Lista de tareas -->
+    <div *ngIf="!cargando && !mensajeError && tareas.length > 0" class="lista-tareas">
+      <ion-card *ngFor="let tarea of tareas" [class.completada]="tarea.completada" class="tarjeta-tarea">
+        <ion-card-content class="contenido-tarea">
+          <div class="item-izquierda" (click)="alternarEstadoTarea(tarea)">
+            <div class="casilla-verificacion" [class.marcada]="tarea.completada">
+              <ion-icon *ngIf="tarea.completada" name="checkmark"></ion-icon>
+            </div>
+            <div class="texto-tarea">
+              <div class="titulo-linea">
+                <h2 class="titulo-tarea" [class.tachado]="tarea.completada">{{ tarea.titulo }}</h2>
+                <span
+                  *ngIf="tarea.estadoSincronizacion === 'PENDIENTE'"
+                  class="insignia-tarea-pendiente"
+                  title="Cambio pendiente de sincronización"
+                >
+                  <ion-icon name="time-outline"></ion-icon>
+                </span>
+                <span
+                  *ngIf="tarea.estadoSincronizacion === 'ERROR'"
+                  class="insignia-tarea-error"
+                  title="Error de sincronización"
+                >
+                  <ion-icon name="alert-circle-outline"></ion-icon>
+                </span>
+              </div>
+              <p *ngIf="tarea.descripcion" class="descripcion-tarea">{{ tarea.descripcion }}</p>
+            </div>
+          </div>
+
+          <div class="acciones-derecha">
+            <ion-button fill="clear" color="primary" size="small" [routerLink]="['/tareas', tarea.uuid, 'editar']">
+              <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="danger" size="small" (click)="confirmarEliminacion(tarea)">
+              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/tareas/nueva" color="primary">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

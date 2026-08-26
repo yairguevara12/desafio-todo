@@ -1,0 +1,94 @@
+<ion-content class="ion-padding">
+  <div class="contenedor-principal auth-container">
+    <div class="header-auth ion-text-center ion-margin-bottom">
+      <h1 class="titulo-app">Crear cuenta</h1>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+        <div *ngIf="mensajeError" class="alerta-error">
+          {{ mensajeError }}
+        </div>
+
+        <form [formGroup]="formulario" (ngSubmit)="registrar()">
+          <div class="campo-grupo">
+            <ion-label position="stacked">Nombre</ion-label>
+            <ion-item lines="none" class="item-input">
+              <ion-icon name="person-outline" slot="start"></ion-icon>
+              <ion-input
+                type="text"
+                formControlName="nombre"
+                placeholder="Nombre completo"
+              ></ion-input>
+            </ion-item>
+            <div *ngIf="esCampoInvalido('nombre')" class="texto-error">
+              El nombre es requerido.
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <ion-label position="stacked">Correo electrónico</ion-label>
+            <ion-item lines="none" class="item-input">
+              <ion-icon name="mail-outline" slot="start"></ion-icon>
+              <ion-input
+                type="email"
+                formControlName="correo"
+                placeholder="Correo electrónico"
+              ></ion-input>
+            </ion-item>
+            <div *ngIf="esCampoInvalido('correo')" class="texto-error">
+              Ingrese un correo electrónico válido.
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <ion-label position="stacked">Contraseña</ion-label>
+            <ion-item lines="none" class="item-input">
+              <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+              <ion-input
+                [type]="mostrarContrasena ? 'text' : 'password'"
+                formControlName="contrasena"
+                placeholder="Contraseña"
+              ></ion-input>
+              <ion-button fill="clear" slot="end" (click)="alternarMostrarContrasena()">
+                <ion-icon [name]="mostrarContrasena ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+              </ion-button>
+            </ion-item>
+            <div *ngIf="esCampoInvalido('contrasena')" class="texto-error">
+              La contraseña debe tener al menos 6 caracteres.
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <ion-label position="stacked">Confirmar contraseña</ion-label>
+            <ion-item lines="none" class="item-input">
+              <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+              <ion-input
+                [type]="mostrarContrasena ? 'text' : 'password'"
+                formControlName="confirmarContrasena"
+                placeholder="Confirmar contraseña"
+              ></ion-input>
+            </ion-item>
+            <div *ngIf="errorContrasenasNoCoinciden()" class="texto-error">
+              Las contraseñas no coinciden.
+            </div>
+          </div>
+
+          <ion-button
+            expand="block"
+            type="submit"
+            class="boton-principal ion-margin-top"
+            [disabled]="formulario.invalid || cargando"
+          >
+            <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+            <span *ngIf="!cargando">Registrarme</span>
+          </ion-button>
+        </form>
+
+        <div class="ion-text-center ion-margin-top enlace-registro">
+          <a routerLink="/autenticacion/inicio-sesion">Ya tengo una cuenta</a>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

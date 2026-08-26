@@ -1,0 +1,65 @@
+.header-container {
+  padding-top: 24px;
+  padding-bottom: 12px;
+}
+
+.titulo-pagina {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.formulario-container {
+  max-width: 540px;
+}
+
+.campo-grupo {
+  margin-bottom: 20px;
+
+  ion-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-bottom: 6px;
+    display: block;
+  }
+}
+
+.item-input, .item-textarea {
+  --background: #111827;
+  --border-radius: 10px;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+
+  ion-input, ion-textarea {
+    --color: #ffffff;
+  }
+}
+
+.check-grupo {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+
+  ion-checkbox {
+    --color-checked: #10b981;
+    --border-color-checked: #10b981;
+    font-weight: 500;
+    color: #ffffff;
+  }
+}
+
+.texto-error {
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.boton-cancelar {
+  --border-color: #374151;
+  --color: #9ca3af;
+  --border-radius: 10px;
+  font-weight: 600;
+  height: 48px;
+}

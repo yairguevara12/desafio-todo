@@ -1,0 +1,73 @@
+<ion-header class="ion-no-border">
+  <div class="contenedor-principal header-container">
+    <h1 class="titulo-pagina">{{ esEdicion ? 'Editar tarea' : 'Nueva tarea' }}</h1>
+  </div>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-principal formulario-container">
+    <ion-card>
+      <ion-card-content>
+        <div *ngIf="mensajeError" class="alerta-error">
+          {{ mensajeError }}
+        </div>
+
+        <form [formGroup]="formulario" (ngSubmit)="guardar()">
+          <div class="campo-grupo">
+            <ion-label position="stacked">Título</ion-label>
+            <ion-item lines="none" class="item-input">
+              <ion-input
+                type="text"
+                formControlName="titulo"
+                placeholder="Título de la tarea"
+              ></ion-input>
+            </ion-item>
+            <div *ngIf="esCampoInvalido('titulo')" class="texto-error">
+              El título es requerido.
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <ion-label position="stacked">Descripción</ion-label>
+            <ion-item lines="none" class="item-textarea">
+              <ion-textarea
+                formControlName="descripcion"
+                placeholder="Descripción (opcional)"
+                rows="4"
+              ></ion-textarea>
+            </ion-item>
+          </div>
+
+          <div class="campo-grupo check-grupo" *ngIf="esEdicion">
+            <ion-checkbox formControlName="completada" labelPlacement="end">
+              Completada
+            </ion-checkbox>
+          </div>
+
+          <div class="acciones-formulario ion-margin-top">
+            <ion-button
+              expand="block"
+              type="submit"
+              class="boton-principal"
+              [disabled]="formulario.invalid || cargando"
+            >
+              <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+              <span *ngIf="!cargando">Guardar</span>
+            </ion-button>
+
+            <ion-button
+              expand="block"
+              fill="outline"
+              color="secondary"
+              (click)="cancelar()"
+              [disabled]="cargando"
+              class="boton-cancelar ion-margin-top"
+            >
+              Cancelar
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

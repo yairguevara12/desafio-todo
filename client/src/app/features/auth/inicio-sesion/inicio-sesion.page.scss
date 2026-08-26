@@ -1,0 +1,59 @@
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 80vh;
+  max-width: 440px;
+}
+
+.titulo-app {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.campo-grupo {
+  margin-bottom: 16px;
+
+  ion-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-bottom: 6px;
+    display: block;
+  }
+}
+
+.item-input {
+  --background: #111827;
+  --border-radius: 10px;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+
+  ion-icon {
+    color: #6b7280;
+    margin-right: 8px;
+  }
+
+  ion-input {
+    --color: #ffffff;
+  }
+}
+
+.texto-error {
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+.enlace-registro a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

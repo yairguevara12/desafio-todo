@@ -1,0 +1,10 @@
+{
+    "name": "desafio-todo/backend",
+    "description": "Laravel API for todo application",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0",
+        "tymon/jwt-auth": "^2.1"
+    }
+}

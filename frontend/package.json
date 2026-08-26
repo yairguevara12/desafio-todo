@@ -1,0 +1,13 @@
+{
+  "name": "desafio-todo-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ionic Angular frontend with offline SQLite sync",
+  "dependencies": {
+    "@angular/common": "^18.0.0",
+    "@angular/core": "^18.0.0",
+    "@capacitor-community/sqlite": "^7.0.0",
+    "@ionic/angular": "^8.0.0",
+    "rxjs": "^7.8.1"
+  }
+}
